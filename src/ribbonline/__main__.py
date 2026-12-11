@@ -42,6 +42,7 @@ def arguments():
         parser = commands.add_parser(name)
         if name=='track-publish':
             parser.add_argument('code')
+            parser.add_argument('--route',choices=('unmodified','outside','corrected'),default='unmodified')
         parser.add_argument('plan',type=Path)
         parser.add_argument('captures',type=Path,nargs='+')
     for name in ('bench','fault-replay','layout-grid','exposure-replay','missing-grid','replica-grid'):
@@ -88,7 +89,9 @@ def dispatch(args):
         from .study.service import certify
 
         track = load_track(args.plan,args.captures)
-        return certify(track) if cmd=='track-audit' else publish_spatial(Cards(args.work/'cards'),args.code,track)
+        if cmd=='track-audit':
+            return certify(track)
+        return publish_spatial(Cards(args.work/'cards'),args.code,track,args.route)
     if cmd in SCANS and cmd!='publish':
         from .intake.service import from_files
 

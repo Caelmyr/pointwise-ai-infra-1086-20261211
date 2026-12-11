@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 from ..study.service import audit
 from .cards import Card, seal, unseal
 from .store import Cards
@@ -66,14 +68,30 @@ def select_for(archive,line,reference):
             'sources':sorted({row['source'] for row in cards})}
 
 
-def publish_spatial(archive,code,track):
+def publish_spatial(archive,code,track,route='unmodified'):
     from ..study.service import certify
 
     check = certify(track)
-    if not check['authorized']:
+    if not check['complete']:
         raise ValueError('track cannot be authorized by the reference reader')
     station = track['station']
+    width = station.width
+    if route not in ('unmodified','outside','corrected'):
+        raise ValueError('spatial route must be unmodified, outside or corrected')
+    if route=='unmodified':
+        if not check['authorized']:
+            raise ValueError('track cannot be authorized by the reference reader')
+        scope,precision,proven = (0,width),Fraction(1),'unmodified'
+    elif route=='corrected':
+        if not check['stripe']['corrected']['within_guard']:
+            raise ValueError('half-correction still crosses the station guard')
+        scope,precision,proven = (0,width),Fraction(1,2),'corrected'
+    else:
+        if not check['stripe']['clean_edges']:
+            raise ValueError('no proven clean edge lies outside the danger stripe')
+        edge = max(check['stripe']['clean_edges'],key=lambda row:(row['width'],-row['span'][0]))
+        scope,precision,proven = tuple(edge['span']),Fraction(1),'outside'
     card = Card.parse({'code':code,'campaign':track['track'],'cohort':'across','station':station.material(),
                        'policy':'double','support':len(track['values']),'source':track['source'],
-                       'scope':[0,station.width],'precision':'1','route':'unmodified'})
+                       'scope':list(scope),'precision':str(precision),'route':proven})
     return archive.put(seal(card))

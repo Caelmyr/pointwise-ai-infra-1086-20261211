@@ -1,7 +1,7 @@
 from unittest import TestCase
 
 from ribbonline.aperture.bands import bands, gaps, interval, normalize
-from ribbonline.aperture.service import Strip, contact_sheet, coverage_ledger, evidence
+from ribbonline.aperture.service import Strip, contact_sheet, coverage_ledger, evidence, per_exposure_check
 from support import fixture
 
 
@@ -37,6 +37,16 @@ class TestAperture(TestCase):
         self.assertEqual(ledger['channels']['a']['missing'],[[5,6]])
         self.assertEqual(ledger['channels']['b']['missing'],[[2,3]])
         self.assertEqual(evidence(strip)['required'],[2,6])
+
+    def test_each_exposure_must_cover_the_full_required_window_on_its_own(self):
+        strip = Strip.parse(fixture('edge')['item'],8)
+        # The union covers [2,6], but neither view alone covers the whole window.
+        self.assertEqual(per_exposure_check(strip,('a','b')),{'a':[(5,6)],'b':[(2,3)]})
+        complete = Strip.parse(fixture('fresh')['item'],8)
+        self.assertEqual(per_exposure_check(complete,('a',)),{})
+        single_view = Strip.parse(fixture('spatial-edge')['item'],9)
+        self.assertEqual(per_exposure_check(single_view,('a','b')),
+                         {'a':[(5,6)],'b':[(2,3)]})
 
     def test_contact_sheet_reports_one_and_two_eye_lengths(self):
         edge = Strip.parse(fixture('edge')['item'],8)

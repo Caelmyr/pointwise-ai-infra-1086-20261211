@@ -1,13 +1,13 @@
 from fractions import Fraction
 
-from ..aperture.service import Strip, union_check
+from ..aperture.service import Strip, per_exposure_check
 from ..registry.contracts import fields, name
 from ..registry.service import checksum
 from ..release.service import unseal
 from .journal import Journal
 
 
-def decide(card,strip,screen=union_check):
+def decide(card,strip,screen=per_exposure_check):
     if card.scope is not None:
         if not card.scope[0]<=strip.target[0]<strip.target[1]<=card.scope[1]:
             return {'status':'scope','missing_rounds':[],'missing_bands':[],'residual':None}
@@ -19,7 +19,8 @@ def decide(card,strip,screen=union_check):
         return {'status':'repeat','missing_rounds':missed,'missing_bands':[],'residual':None}
     gaps = screen(strip,rounds)
     if gaps:
-        return {'status':'coverage','missing_rounds':[],'missing_bands':[list(row) for row in gaps],'residual':None}
+        bands = [{'round':slot,'missing':[list(row) for row in lost]} for slot,lost in sorted(gaps.items())]
+        return {'status':'coverage','missing_rounds':[],'missing_bands':bands,'residual':None}
     residual = sum((strip.exposures[code].residual for code in rounds),Fraction())/len(rounds)
     return {'status':'release' if abs(residual)<=card.station.guard else 'threshold',
             'missing_rounds':[],'missing_bands':[],'residual':str(residual)}
@@ -42,7 +43,7 @@ class Gate:
             data = self.journal.adopted(db,shift)
         return {'shift':shift,'digest':data['digest'],**unseal(data).summary()}
 
-    def run(self,request,screen=union_check,*,rescan=False):
+    def run(self,request,screen=per_exposure_check,*,rescan=False):
         fields(request,('shift','line','item'),'conveyor submission')
         shift = name(request['shift'],'shift')
         line = name(request['line'],'line')

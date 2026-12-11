@@ -60,6 +60,15 @@ def union_check(strip,selected):
     return gaps(strip.target,coverage)
 
 
+def per_exposure_check(strip,selected):
+    missing = {}
+    for slot in selected:
+        lost = gaps(strip.target,strip.exposures[slot].spans)
+        if lost:
+            missing[slot] = lost
+    return missing
+
+
 def coverage_ledger(strip):
     channels = evidence(strip)['exposures']
     union = normalize(span for view in strip.exposures.values() for span in view.spans)

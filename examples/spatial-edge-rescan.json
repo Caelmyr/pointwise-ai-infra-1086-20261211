@@ -1,0 +1,34 @@
+{
+  "shift": "training",
+  "line": "silver",
+  "item": {
+    "strip": "spatial-edge",
+    "required": [
+      2,
+      6
+    ],
+    "precision": "1/2",
+    "exposures": {
+      "a": {
+        "source": "spatial-edge-a-rescan",
+        "residual": 0,
+        "spans": [
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "b": {
+        "source": "spatial-edge-b-rescan",
+        "residual": 0,
+        "spans": [
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    }
+  }
+}
