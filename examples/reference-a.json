@@ -1,0 +1,30 @@
+{
+  "campaign": "mirror",
+  "page": "ref-a",
+  "records": [
+    {
+      "strip": "s1",
+      "channel": "a",
+      "take": "take-a-1",
+      "residual": -3
+    },
+    {
+      "strip": "s2",
+      "channel": "a",
+      "take": "take-a-2",
+      "residual": -1
+    },
+    {
+      "strip": "s3",
+      "channel": "a",
+      "take": "take-a-3",
+      "residual": 1
+    },
+    {
+      "strip": "s4",
+      "channel": "a",
+      "take": "take-a-4",
+      "residual": 3
+    }
+  ]
+}

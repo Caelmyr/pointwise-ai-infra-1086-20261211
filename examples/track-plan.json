@@ -1,0 +1,8 @@
+{
+  "track": "runway",
+  "station": {
+    "line": "silver",
+    "guard": 4,
+    "width": 9
+  }
+}

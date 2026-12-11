@@ -1,0 +1,51 @@
+{
+  "track": "runway",
+  "page": "quiet",
+  "cells": [
+    {
+      "cell": 0,
+      "sample": "quiet-0",
+      "residual": 2
+    },
+    {
+      "cell": 1,
+      "sample": "quiet-1",
+      "residual": 2
+    },
+    {
+      "cell": 2,
+      "sample": "quiet-2",
+      "residual": -1
+    },
+    {
+      "cell": 3,
+      "sample": "quiet-3",
+      "residual": 2
+    },
+    {
+      "cell": 4,
+      "sample": "quiet-4",
+      "residual": 2
+    },
+    {
+      "cell": 5,
+      "sample": "quiet-5",
+      "residual": -1
+    },
+    {
+      "cell": 6,
+      "sample": "quiet-6",
+      "residual": -1
+    },
+    {
+      "cell": 7,
+      "sample": "quiet-7",
+      "residual": -1
+    },
+    {
+      "cell": 8,
+      "sample": "quiet-8",
+      "residual": -1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "shift": "training",
+  "line": "silver",
+  "item": {
+    "strip": "edge",
+    "required": [
+      2,
+      6
+    ],
+    "exposures": {
+      "a": {
+        "source": "edge-a",
+        "residual": 3,
+        "spans": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "b": {
+        "source": "edge-b",
+        "residual": -1,
+        "spans": [
+          [
+            3,
+            6
+          ]
+        ]
+      }
+    }
+  }
+}

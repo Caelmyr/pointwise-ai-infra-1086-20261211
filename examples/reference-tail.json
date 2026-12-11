@@ -1,0 +1,12 @@
+{
+  "campaign": "mirror",
+  "page": "tail",
+  "records": [
+    {
+      "strip": "s4",
+      "channel": "b",
+      "take": "take-b-4",
+      "residual": -3
+    }
+  ]
+}

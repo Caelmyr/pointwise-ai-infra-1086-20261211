@@ -1,0 +1,34 @@
+{
+  "shift": "training",
+  "line": "silver",
+  "item": {
+    "strip": "span",
+    "required": [
+      0,
+      9
+    ],
+    "precision": "1/2",
+    "exposures": {
+      "a": {
+        "source": "span-a",
+        "residual": 0,
+        "spans": [
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      "b": {
+        "source": "span-b",
+        "residual": 0,
+        "spans": [
+          [
+            0,
+            9
+          ]
+        ]
+      }
+    }
+  }
+}
